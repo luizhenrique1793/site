@@ -3,6 +3,7 @@
     <head>
         <meta charset="utf-8"/>
         <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <meta name="description" content="Ideias, referências e bastidores sobre produção audiovisual, campanhas e comunicação de marcas."/>
         <title>
             Insights | 30 Segundos Produtora
         </title>
@@ -136,22 +137,25 @@
                         Mais recentes
                     </h2>
                     <div aria-label="Categorias" class="flex flex-wrap gap-x-6 gap-y-3 text-xs font-bold uppercase tracking-[.14em]">
-                        <button class="border-b border-signal pb-1 text-signal" type="button">
+                        <button aria-pressed="true" class="border-b border-signal pb-1 text-signal" data-article-filter="todos" type="button">
                             Todos
                         </button>
-                        <button class="text-mist hover:text-white" type="button">
+                        <button aria-pressed="false" class="text-mist hover:text-white" data-article-filter="estrategia" type="button">
                             Estratégia
                         </button>
-                        <button class="text-mist hover:text-white" type="button">
+                        <button aria-pressed="false" class="text-mist hover:text-white" data-article-filter="producao" type="button">
                             Produção
                         </button>
-                        <button class="text-mist hover:text-white" type="button">
+                        <button aria-pressed="false" class="text-mist hover:text-white" data-article-filter="marca" type="button">
                             Marca
+                        </button>
+                        <button aria-pressed="false" class="text-mist hover:text-white" data-article-filter="bastidores" type="button">
+                            Bastidores
                         </button>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-                    <article>
+                    <article data-article-category="producao">
                         <a class="group block" href="insight-artigos.html?artigo=planejar-diaria">
                             <div class="cover cover-1 aspect-[4/3] overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
                             </div>
@@ -168,7 +172,7 @@
                             </div>
                         </a>
                     </article>
-                    <article>
+                    <article data-article-category="estrategia">
                         <a class="group block" href="insight-artigos.html?artigo=video-institucional">
                             <div class="cover cover-2 aspect-[4/3] overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
                             </div>
@@ -185,7 +189,7 @@
                             </div>
                         </a>
                     </article>
-                    <article>
+                    <article data-article-category="marca">
                         <a class="group block" href="insight-artigos.html?artigo=direcao-de-arte">
                             <div class="cover cover-3 aspect-[4/3] overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
                             </div>
@@ -202,7 +206,7 @@
                             </div>
                         </a>
                     </article>
-                    <article>
+                    <article data-article-category="marca">
                         <a class="group block" href="insight-artigos.html?artigo=filmes-com-pessoas">
                             <div class="cover cover-4 aspect-[4/3] overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
                             </div>
@@ -219,7 +223,7 @@
                             </div>
                         </a>
                     </article>
-                    <article>
+                    <article data-article-category="producao">
                         <a class="group block" href="insight-artigos.html?artigo=multiplas-telas">
                             <div class="cover cover-5 aspect-[4/3] overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
                             </div>
@@ -236,7 +240,7 @@
                             </div>
                         </a>
                     </article>
-                    <article>
+                    <article data-article-category="bastidores">
                         <a class="group block" href="insight-artigos.html?artigo=referencia-ao-set">
                             <div class="cover cover-6 aspect-[4/3] overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
                             </div>
@@ -262,9 +266,7 @@
                             RECEBA O JORNAL
                         </p>
                         <h2 class="font-display text-4xl font-bold leading-tight md:text-5xl">
-                            Uma boa referência
-                            <br/>
-                            no seu e-mail.
+                            Peça novidades e referências pelo WhatsApp.
                         </h2>
                     </div>
                     <form class="flex border-b border-white/30 pb-3 lg:col-span-5" id="insights-whatsapp-form">
@@ -272,7 +274,7 @@
                             Seu e-mail
                         </label>
                         <input class="w-full border-0 bg-transparent p-0 text-white placeholder:text-mist focus:ring-0" id="email-insights" name="email" placeholder="Seu melhor e-mail" required="" type="email"/>
-                        <button aria-label="Assinar newsletter" class="text-signal hover:text-white" type="submit">
+                        <button aria-label="Continuar no WhatsApp" class="text-signal hover:text-white" type="submit">
                             <span class="material-symbols-outlined">
                                 arrow_forward
                             </span>
@@ -359,21 +361,21 @@
                             <label class="sr-only" for="email-footer">
                                 Seu e-mail
                             </label>
-                            <input class="w-full border-0 bg-transparent p-0 text-sm text-white placeholder:text-mist focus:ring-0" id="email-footer" name="email" placeholder="Envie um e-mail" required="" type="email"/>
-                            <button aria-label="Enviar e-mail" class="text-signal transition-colors hover:text-white" type="submit">
+                            <input class="w-full border-0 bg-transparent p-0 text-sm text-white placeholder:text-mist focus:ring-0" id="email-footer" name="email" placeholder="Seu e-mail" required="" type="email"/>
+                            <button aria-label="Continuar no WhatsApp" class="text-signal transition-colors hover:text-white" type="submit">
                                 <span class="material-symbols-outlined">
                                     send
                                 </span>
                             </button>
                         </form>
                         <p class="mt-4 text-xs leading-5 text-mist">
-                            Receba novidades e oportunidades da 30 Segundos.
+                            Continue no WhatsApp para enviar seu contato.
                         </p>
                     </div>
                 </div>
                 <div class="flex flex-col justify-between gap-4 border-t border-white/15 pt-8 text-xs text-mist md:flex-row md:items-center">
                     <span>
-                        © 2024 30 Segundos Produtora, todos os direitos reservados.
+                        © 2026 30 Segundos Produtora, todos os direitos reservados.
                     </span>
                     <div class="flex gap-6">
                         <a class="transition-colors hover:text-white" href="documentos-legais.html?documento=termos">
@@ -395,6 +397,22 @@
   const insightsWhatsappForm = document.querySelector('#insights-whatsapp-form');
   const footerWhatsappForm = document.querySelector('#footer-whatsapp-form');
   const whatsappUrl = 'https://api.whatsapp.com/send/?phone=5543991619048&text=';
+  const articleFilters = document.querySelectorAll('[data-article-filter]');
+  const articleCards = document.querySelectorAll('[data-article-category]');
+  articleFilters.forEach((filter) => filter.addEventListener('click', () => {
+    articleFilters.forEach((item) => {
+      const active = item === filter;
+      item.setAttribute('aria-pressed', String(active));
+      item.classList.toggle('text-signal', active);
+      item.classList.toggle('border-b', active);
+      item.classList.toggle('border-signal', active);
+      item.classList.toggle('pb-1', active);
+      item.classList.toggle('text-mist', !active);
+    });
+    articleCards.forEach((card) => {
+      card.hidden = filter.dataset.articleFilter !== 'todos' && card.dataset.articleCategory !== filter.dataset.articleFilter;
+    });
+  }));
   insightsWhatsappForm.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!insightsWhatsappForm.reportValidity()) return;
@@ -409,8 +427,8 @@
   });
   const mobileMenuButton = document.querySelector('#mobile-menu-button');
   const mobileMenu = document.querySelector('#mobile-menu');
-  mobileMenuButton.addEventListener('click', () => { const isOpen = mobileMenuButton.getAttribute('aria-expanded') === 'true'; mobileMenuButton.setAttribute('aria-expanded', String(!isOpen)); mobileMenu.classList.toggle('hidden', isOpen); });
-  document.querySelectorAll('[data-mobile-menu-link]').forEach((link) => link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); mobileMenuButton.setAttribute('aria-expanded', 'false'); }));
+  mobileMenuButton.addEventListener('click', () => { const isOpen = mobileMenuButton.getAttribute('aria-expanded') === 'true'; mobileMenuButton.setAttribute('aria-expanded', String(!isOpen)); mobileMenuButton.setAttribute('aria-label', isOpen ? 'Abrir menu' : 'Fechar menu'); mobileMenu.classList.toggle('hidden', isOpen); });
+  document.querySelectorAll('[data-mobile-menu-link]').forEach((link) => link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); mobileMenuButton.setAttribute('aria-expanded', 'false'); mobileMenuButton.setAttribute('aria-label', 'Abrir menu'); }));
 </script>
     </body>
 </html>

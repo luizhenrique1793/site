@@ -3,6 +3,7 @@
     <head>
         <meta charset="utf-8"/>
         <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <meta name="description" content="Conheça os serviços audiovisuais da 30 Segundos: filmes publicitários, vídeos institucionais, conteúdo para redes sociais e time lapse de obras."/>
         <title>
             Serviços | 30 Segundos Produtora
         </title>
@@ -404,21 +405,21 @@
                             <label class="sr-only" for="email-footer">
                                 Seu e-mail
                             </label>
-                            <input class="w-full border-0 bg-transparent p-0 text-sm text-white placeholder:text-mist focus:ring-0" id="email-footer" name="email" placeholder="Envie um e-mail" required="" type="email"/>
-                            <button aria-label="Enviar e-mail" class="text-signal transition-colors hover:text-white" type="submit">
+                            <input class="w-full border-0 bg-transparent p-0 text-sm text-white placeholder:text-mist focus:ring-0" id="email-footer" name="email" placeholder="Seu e-mail" required="" type="email"/>
+                            <button aria-label="Continuar no WhatsApp" class="text-signal transition-colors hover:text-white" type="submit">
                                 <span class="material-symbols-outlined">
                                     send
                                 </span>
                             </button>
                         </form>
                         <p class="mt-4 text-xs leading-5 text-mist">
-                            Receba novidades e oportunidades da 30 Segundos.
+                            Continue no WhatsApp para enviar seu contato.
                         </p>
                     </div>
                 </div>
                 <div class="flex flex-col justify-between gap-4 border-t border-white/15 pt-8 text-xs text-mist md:flex-row md:items-center">
                     <span>
-                        © 2024 30 Segundos Produtora, todos os direitos reservados.
+                        © 2026 30 Segundos Produtora, todos os direitos reservados.
                     </span>
                     <div class="flex gap-6">
                         <a class="transition-colors hover:text-white" href="documentos-legais.html?documento=termos">
@@ -441,8 +442,8 @@
   const mobileMenu = document.querySelector('#mobile-menu');
   const footerWhatsappForm = document.querySelector('#footer-whatsapp-form');
   const whatsappUrl = 'https://api.whatsapp.com/send/?phone=5543991619048&text=';
-  mobileMenuButton.addEventListener('click', () => { const isOpen = mobileMenuButton.getAttribute('aria-expanded') === 'true'; mobileMenuButton.setAttribute('aria-expanded', String(!isOpen)); mobileMenu.classList.toggle('hidden', isOpen); });
-  document.querySelectorAll('[data-mobile-menu-link]').forEach((link) => link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); mobileMenuButton.setAttribute('aria-expanded', 'false'); }));
+  mobileMenuButton.addEventListener('click', () => { const isOpen = mobileMenuButton.getAttribute('aria-expanded') === 'true'; mobileMenuButton.setAttribute('aria-expanded', String(!isOpen)); mobileMenuButton.setAttribute('aria-label', isOpen ? 'Abrir menu' : 'Fechar menu'); mobileMenu.classList.toggle('hidden', isOpen); });
+  document.querySelectorAll('[data-mobile-menu-link]').forEach((link) => link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); mobileMenuButton.setAttribute('aria-expanded', 'false'); mobileMenuButton.setAttribute('aria-label', 'Abrir menu'); }));
   footerWhatsappForm.addEventListener('submit', (event) => { event.preventDefault(); if (!footerWhatsappForm.reportValidity()) return; const email = new FormData(footerWhatsappForm).get('email'); window.open(whatsappUrl + encodeURIComponent(`Olá! Quero falar com a 30 Segundos. Meu e-mail: ${email}`), '_blank', 'noopener'); });
 </script>
     </body>
