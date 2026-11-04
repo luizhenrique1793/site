@@ -74,17 +74,6 @@
             width: 100%;
         }
         .case-image { background: center / cover no-repeat; }
-        .case-image--1 { background-image: linear-gradient(0deg, rgba(0,0,0,.76), transparent 58%), url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=85'); }
-        .case-image--2 { background-image: linear-gradient(0deg, rgba(0,0,0,.76), transparent 58%), url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1600&q=85'); }
-        .case-image--3 { background-image: linear-gradient(0deg, rgba(0,0,0,.76), transparent 58%), url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85'); }
-        .case-image--4 { background-image: linear-gradient(0deg, rgba(0,0,0,.76), transparent 58%), url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85'); }
-        .case-image--5 { background-image: linear-gradient(0deg, rgba(0,0,0,.76), transparent 58%), url('https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85'); }
-        .case-image--6 { background-image: linear-gradient(0deg, rgba(0,0,0,.76), transparent 58%), url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=85'); }
-        .case-image--7 { background-image: linear-gradient(0deg, rgba(0,0,0,.76), transparent 58%), url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85'); }
-        .case-image--8 { background-image: linear-gradient(0deg, rgba(0,0,0,.76), transparent 58%), url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=85'); }
-        .case-image--9 { background-image: linear-gradient(0deg, rgba(0,0,0,.76), transparent 58%), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=85'); }
-        .case-image--10 { background-image: linear-gradient(0deg, rgba(0,0,0,.76), transparent 58%), url('https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=85'); }
-        .case-image--11 { background-image: linear-gradient(0deg, rgba(0,0,0,.76), transparent 58%), url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85'); }
         .hero-video { height: 56.25vw; left: 50%; min-height: 100%; min-width: 100%; pointer-events: none; position: absolute; top: 50%; transform: translate(-50%, -50%); width: 177.78vh; }
         .whatsapp-float { align-items: center; background: #25d366; border: 1px solid rgba(255,255,255,.35); bottom: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.35); display: flex; height: 56px; justify-content: center; position: fixed; right: 24px; transition: transform .2s ease, background .2s ease; width: 56px; z-index: 60; }
         .whatsapp-float:hover { background: #1fb85a; transform: translateY(-3px); }
@@ -105,19 +94,9 @@
         .case-item > span[class*="right-5"][class*="top-5"] { z-index: 4; }
         .case-hover-copy { bottom: 1.25rem; left: 1.25rem; max-width: calc(100% - 2.5rem); opacity: 0; pointer-events: none; position: absolute; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease; z-index: 3; }
         .case-item:hover .case-hover-copy, .case-item:focus-visible .case-hover-copy { opacity: 1; transform: translateY(0); }
+        @media (hover: none) { .case-item::after, .case-hover-copy { opacity: 1; } .case-hover-copy { transform: none; } }
         .case-hover-copy__title { color: #fff; font-family: 'Montserrat', sans-serif; font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 700; line-height: 1.1; }
         .case-hover-copy__meta { color: rgba(255, 255, 255, .8); font-family: 'Hanken Grotesk', sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .13em; line-height: 1.45; margin-top: .55rem; text-transform: uppercase; }
-        .case-image--1 { background-image: url('assets/portfolio/case-01.jpg') !important; }
-        .case-image--2 { background-image: url('assets/portfolio/case-02.jpg') !important; }
-        .case-image--3 { background-image: url('assets/portfolio/case-03.jpg') !important; }
-        .case-image--4 { background-image: url('assets/portfolio/case-04.jpg') !important; }
-        .case-image--5 { background-image: url('assets/portfolio/case-05.jpg') !important; }
-        .case-image--6 { background-image: url('assets/portfolio/case-06.jpg') !important; }
-        .case-image--7 { background-image: url('assets/portfolio/case-07.jpg') !important; }
-        .case-image--8 { background-image: url('assets/portfolio/case-08.jpg') !important; }
-        .case-image--9 { background-image: url('assets/portfolio/case-09.jpg') !important; }
-        .case-image--10 { background-image: url('assets/portfolio/case-10.jpg') !important; }
-        .case-image--11 { background-image: url('assets/portfolio/case-11.jpg') !important; }
     </style>
 </head>
 <body class="bg-pure-black text-stark-white font-body-md antialiased selection:bg-signal-red selection:text-stark-white">
@@ -193,80 +172,116 @@
         </div>
 
         <div aria-label="Filtrar cases" class="flex flex-wrap gap-x-6 gap-y-3 border-y border-white/15 py-5 mb-8">
-            <button aria-pressed="true" class="case-filter font-label-caps text-label-caps text-signal-red border-b border-signal-red pb-1" data-filter="todos" type="button">TODOS</button>
-            <button aria-pressed="false" class="case-filter font-label-caps text-label-caps text-secondary hover:text-stark-white transition-colors" data-filter="campanha" type="button">CAMPANHAS</button>
+            <button aria-pressed="true" class="case-filter font-label-caps text-label-caps text-signal-red border-b border-signal-red pb-1" data-filter="destaques" type="button">DESTAQUES</button>
+            <button aria-pressed="false" class="case-filter font-label-caps text-label-caps text-secondary hover:text-stark-white transition-colors" data-filter="todos" type="button">TODOS</button>
             <button aria-pressed="false" class="case-filter font-label-caps text-label-caps text-secondary hover:text-stark-white transition-colors" data-filter="institucional" type="button">INSTITUCIONAL</button>
+            <button aria-pressed="false" class="case-filter font-label-caps text-label-caps text-secondary hover:text-stark-white transition-colors" data-filter="corp" type="button">CORP</button>
+            <button aria-pressed="false" class="case-filter font-label-caps text-label-caps text-secondary hover:text-stark-white transition-colors" data-filter="campanha" type="button">CAMPANHAS</button>
             <button aria-pressed="false" class="case-filter font-label-caps text-label-caps text-secondary hover:text-stark-white transition-colors" data-filter="social" type="button">SOCIAL CONTENT</button>
+            <button aria-pressed="false" class="case-filter font-label-caps text-label-caps text-secondary hover:text-stark-white transition-colors" data-filter="timelapse" type="button">TIMELAPSE DE OBRAS</button>
         </div>
 
+        <!-- A ordem dos cards define a ordem de exibi??o. Use data-home="true" nos destaques da home. -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
-            <button class="case-item group relative lg:col-span-7 aspect-[16/10] text-left overflow-hidden" data-case="Campanha de Varejo" data-category="campanha" type="button">
-                <span class="case-image case-image--1 absolute inset-0 transition-transform duration-700 group-hover:scale-105"></span>
-                <span class="absolute inset-0 border border-white/10 group-hover:border-white/40 transition-colors"></span>
-                <span class="absolute top-5 left-5 font-label-caps text-label-caps text-stark-white">01 / CAMPANHA</span>
-                <span class="absolute right-5 top-5 w-11 h-11 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
-                <span class="absolute bottom-5 left-5"><span class="block font-headline-md text-2xl md:text-4xl text-stark-white">Varejo em Movimento</span><span class="font-label-caps text-label-caps text-white/75">FILME PUBLICITÁRIO</span></span>
-            </button>
-            <button class="case-item group relative lg:col-span-5 aspect-[16/10] lg:aspect-auto text-left overflow-hidden" data-case="Joalheria" data-category="campanha" type="button">
-                <span class="case-image case-image--2 absolute inset-0 transition-transform duration-700 group-hover:scale-105"></span>
-                <span class="absolute inset-0 border border-white/10 group-hover:border-white/40 transition-colors"></span>
-                <span class="absolute top-5 left-5 font-label-caps text-label-caps text-stark-white">02 / CAMPANHA</span>
-                <span class="absolute right-5 top-5 w-11 h-11 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
-                <span class="absolute bottom-5 left-5"><span class="block font-headline-md text-2xl text-stark-white">Brilho Singular</span><span class="font-label-caps text-label-caps text-white/75">BEAUTY & LUXO</span></span>
-            </button>
-            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-case="Experiência de marca" data-category="social" type="button">
-                <span class="case-image case-image--3 absolute inset-0 transition-transform duration-700 group-hover:scale-105"></span>
-                <span class="absolute top-5 left-5 font-label-caps text-label-caps text-stark-white">03 / SOCIAL</span>
+            <button class="case-item group relative lg:col-span-7 aspect-[16/10] text-left overflow-hidden" data-client="Hospital Unimed Londrina" data-project="Hospital Unimed Londrina | O Extraordin?rio Chegou" data-category="campanha" data-home="true" data-video-id="a59dx0Blkjg" type="button">
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Hospital_Unimed_Londrina_O_Extraordinario_Chegou.webp')"></span>
                 <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
-                <span class="absolute bottom-5 left-5 font-headline-md text-2xl text-stark-white">Experiência<br/>de Marca</span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Hospital Unimed Londrina | O Extraordin?rio Chegou</span><span class="case-hover-copy__meta block">CAMPANHAS</span></span>
             </button>
-            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-case="Atendimento que conecta" data-category="institucional" type="button">
-                <span class="case-image case-image--4 absolute inset-0 transition-transform duration-700 group-hover:scale-105"></span>
-                <span class="absolute top-5 left-5 font-label-caps text-label-caps text-stark-white">04 / INSTITUCIONAL</span>
+            <button class="case-item group relative lg:col-span-5 aspect-[16/10] lg:aspect-auto text-left overflow-hidden" data-client="Novor? Sementes" data-project="Novor? Sementes | V?deo Institucional" data-category="institucional" data-home="true" data-video-id="bjO1OOfw9fc" type="button">
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Novora_Sementes_Video_Institucional.webp')"></span>
                 <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
-                <span class="absolute bottom-5 left-5 font-headline-md text-2xl text-stark-white">Perto de Você</span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Novor? Sementes | V?deo Institucional</span><span class="case-hover-copy__meta block">INSTITUCIONAL</span></span>
             </button>
-            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-case="Sabores em cena" data-category="campanha" type="button">
-                <span class="case-image case-image--5 absolute inset-0 transition-transform duration-700 group-hover:scale-105"></span>
-                <span class="absolute top-5 left-5 font-label-caps text-label-caps text-stark-white">05 / CAMPANHA</span>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="N?utica Paran?" data-project="N?utica Paran? | 30 Anos no Mundo N?utico" data-category="corp" data-home="true" data-video-id="odxm1S0kRZQ" type="button">
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Nautica_Parana_30_Anos_no_Mundo_Nautico.webp')"></span>
                 <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
-                <span class="absolute bottom-5 left-5 font-headline-md text-2xl text-stark-white">Sabores<br/>em Cena</span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">N?utica Paran? | 30 Anos no Mundo N?utico</span><span class="case-hover-copy__meta block">CORP</span></span>
             </button>
-            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-case="Novo olhar" data-category="social" type="button">
-                <span class="case-image case-image--6 absolute inset-0 transition-transform duration-700 group-hover:scale-105"></span>
-                <span class="absolute top-5 left-5 font-label-caps text-label-caps text-stark-white">06 / SOCIAL</span>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="Caf? Jandaia" data-project="Caf? Jandaia | Cappuccino Canela" data-category="social" data-home="true" data-video-id="QbBwR-T-urg" type="button">
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Cafe_Jandaia_Cappuccino_Canela.webp')"></span>
                 <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
-                <span class="absolute bottom-5 left-5 font-headline-md text-2xl text-stark-white">Novo Olhar</span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Caf? Jandaia | Cappuccino Canela</span><span class="case-hover-copy__meta block">SOCIAL CONTENT</span></span>
             </button>
-            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-case="Marca em cena" data-category="campanha" type="button">
-                <span class="case-image case-image--7 absolute inset-0 transition-transform duration-700 group-hover:scale-105"></span>
-                <span class="absolute top-5 left-5 font-label-caps text-label-caps text-stark-white">07 / CAMPANHA</span>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="SP Engenharia" data-project="SP Engenharia | Timelapse de Obra | Nissin" data-category="timelapse" data-home="true" data-video-id="ELmTJHuybd8" type="button">
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/SP_Engenharia_Timelapse_de_Obra_Nissin.webp')"></span>
                 <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
-                <span class="absolute bottom-5 left-5 font-headline-md text-2xl text-stark-white">Marca<br/>em Cena</span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">SP Engenharia | Timelapse de Obra | Nissin</span><span class="case-hover-copy__meta block">TIMELAPSE DE OBRAS</span></span>
             </button>
-            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-case="Lançamento" data-category="institucional" type="button">
-                <span class="case-image case-image--8 absolute inset-0 transition-transform duration-700 group-hover:scale-105"></span>
-                <span class="absolute top-5 left-5 font-label-caps text-label-caps text-stark-white">08 / INSTITUCIONAL</span>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="N?utica Paran?" data-project="N?utica Paran? | Focker 333 Breakout" data-category="campanha" data-home="true" data-video-id="aU-okAr5LYY" type="button">
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Nautica_Parana_Focker_333_Breakout.webp')"></span>
                 <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
-                <span class="absolute bottom-5 left-5 font-headline-md text-2xl text-stark-white">Lançamento</span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">N?utica Paran? | Focker 333 Breakout</span><span class="case-hover-copy__meta block">CAMPANHAS</span></span>
             </button>
-            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-case="Toda jornada" data-category="social" type="button">
-                <span class="case-image case-image--9 absolute inset-0 transition-transform duration-700 group-hover:scale-105"></span>
-                <span class="absolute top-5 left-5 font-label-caps text-label-caps text-stark-white">09 / SOCIAL</span>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="Sicoob Unicoob" data-project="Sicoob Unicoob | Usina Fotovoltaica | V?deo Institucional" data-category="institucional" data-home="true" data-video-id="d9dL51vTgLg" type="button">
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Sicoob_Unicoob_Usina_Fotovoltaica_Video_Institucional.webp')"></span>
                 <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
-                <span class="absolute bottom-5 left-5 font-headline-md text-2xl text-stark-white">Toda Jornada</span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Sicoob Unicoob | Usina Fotovoltaica | V?deo Institucional</span><span class="case-hover-copy__meta block">INSTITUCIONAL</span></span>
             </button>
-            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-case="Em cena" data-category="campanha" type="button">
-                <span class="case-image case-image--10 absolute inset-0 transition-transform duration-700 group-hover:scale-105"></span>
-                <span class="absolute top-5 left-5 font-label-caps text-label-caps text-stark-white">10 / CAMPANHA</span>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="Unimed Londrina" data-project="Unimed Londrina | Pediatria 24h" data-category="social" data-home="true" data-video-id="hPNohu1lBKc" type="button">
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Unimed_Londrina_Pediatria_24h.webp')"></span>
                 <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
-                <span class="absolute bottom-5 left-5 font-headline-md text-2xl text-stark-white">Em Cena</span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Unimed Londrina | Pediatria 24h</span><span class="case-hover-copy__meta block">SOCIAL CONTENT</span></span>
             </button>
-            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-case="Momento alto" data-category="institucional" type="button">
-                <span class="case-image case-image--11 absolute inset-0 transition-transform duration-700 group-hover:scale-105"></span>
-                <span class="absolute top-5 left-5 font-label-caps text-label-caps text-stark-white">11 / INSTITUCIONAL</span>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="Mempra Design" data-project="Mempra Design | V?deo Institucional" data-category="institucional" data-home="false" data-video-id="RFCjnxkhbro" type="button" hidden>
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Mempra_Design_Video_Institucional.webp')"></span>
                 <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
-                <span class="absolute bottom-5 left-5 font-headline-md text-2xl text-stark-white">Momento Alto</span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Mempra Design | V?deo Institucional</span><span class="case-hover-copy__meta block">INSTITUCIONAL</span></span>
+            </button>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="M?veis Belas Artes Home" data-project="M?veis Belas Artes Home | V?deo Institucional" data-category="institucional" data-home="false" data-video-id="TAk0GKftQj4" type="button" hidden>
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Moveis_Belas_Artes_Home_Video_Institucional.webp')"></span>
+                <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">M?veis Belas Artes Home | V?deo Institucional</span><span class="case-hover-copy__meta block">INSTITUCIONAL</span></span>
+            </button>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="Viaer Aerotrading" data-project="Viaer Aerotrading | V?deo Institucional" data-category="institucional" data-home="false" data-video-id="2dEe5SLR7zw" type="button" hidden>
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Viaer_Aerotrading_Video_Institucional.webp')"></span>
+                <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Viaer Aerotrading | V?deo Institucional</span><span class="case-hover-copy__meta block">INSTITUCIONAL</span></span>
+            </button>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="Caf? Jandaia" data-project="Caf? Jandaia | V?deo Institucional" data-category="institucional" data-home="false" data-video-id="KTqOcJwRX_4" type="button" hidden>
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Cafe_Jandaia_Video_Institucional.webp')"></span>
+                <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Caf? Jandaia | V?deo Institucional</span><span class="case-hover-copy__meta block">INSTITUCIONAL</span></span>
+            </button>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="Silomax" data-project="Silomax | V?deo Institucional" data-category="institucional" data-home="false" data-video-id="qA50tV13qM8" type="button" hidden>
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Silomax_Video_Institucional.webp')"></span>
+                <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Silomax | V?deo Institucional</span><span class="case-hover-copy__meta block">INSTITUCIONAL</span></span>
+            </button>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="Unimed Londrina" data-project="Unimed Londrina | Hospital Unimed: O Extraordin?rio" data-category="corp" data-home="false" data-video-id="66qghT6qMfc" type="button" hidden>
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Unimed_Londrina_Hospital_Unimed_O_Extraordinario.webp')"></span>
+                <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Unimed Londrina | Hospital Unimed: O Extraordin?rio</span><span class="case-hover-copy__meta block">CORP</span></span>
+            </button>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="Por do Sol" data-project="Por do Sol | Parque Aqu?tico" data-category="campanha" data-home="false" data-video-id="ZCjzM3IgE20" type="button" hidden>
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Por_do_Sol_Parque_Aquatico.webp')"></span>
+                <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Por do Sol | Parque Aqu?tico</span><span class="case-hover-copy__meta block">CAMPANHAS</span></span>
+            </button>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="Por do Sol" data-project="Por do Sol | Parque Aqu?tico" data-category="campanha" data-home="false" data-video-id="KoFmmn4Wwjo" type="button" hidden>
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Por_do_Sol_Parque_Aquatico%20.webp')"></span>
+                <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Por do Sol | Parque Aqu?tico</span><span class="case-hover-copy__meta block">CAMPANHAS</span></span>
+            </button>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="RAM Divesa" data-project="RAM Divesa | Ram Connect" data-category="social" data-home="false" data-video-id="-BB1ZAy1qf8" type="button" hidden>
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/RAM_Divesa_Ram_Connect.webp')"></span>
+                <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">RAM Divesa | Ram Connect</span><span class="case-hover-copy__meta block">SOCIAL CONTENT</span></span>
+            </button>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="Tambor? Londrina" data-project="Tambor? Londrina | Lan?amento" data-category="social" data-home="false" data-video-id="iRdAGfCMd0o" type="button" hidden>
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Tambore_Londrina_Lancamento.webp')"></span>
+                <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Tambor? Londrina | Lan?amento</span><span class="case-hover-copy__meta block">SOCIAL CONTENT</span></span>
+            </button>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="Bayer" data-project="Bayer | CTB Londrina" data-category="social" data-home="false" data-video-id="W8BCLeW1cSY" type="button" hidden>
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/Bayer_CTB_Londrina.webp')"></span>
+                <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">Bayer | CTB Londrina</span><span class="case-hover-copy__meta block">SOCIAL CONTENT</span></span>
+            </button>
+            <button class="case-item group relative lg:col-span-4 aspect-[4/3] text-left overflow-hidden" data-client="30 Segundos Produtora" data-project="30 Segundos Produtora | Timelapse de Obras" data-category="timelapse" data-home="false" data-video-id="YLgtxcWUS1s" type="button" hidden>
+                <span class="case-image absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('assets/portfolio/novas_capas_portifolio/30_Segundos_Produtora_Timelapse_de_Obras.webp')"></span>
+                <span class="absolute right-5 top-5 w-10 h-10 border border-white/60 flex items-center justify-center group-hover:bg-signal-red group-hover:border-signal-red transition-colors"><span class="material-symbols-outlined">play_arrow</span></span>
+                <span class="case-hover-copy"><span class="case-hover-copy__title block">30 Segundos Produtora | Timelapse de Obras</span><span class="case-hover-copy__meta block">TIMELAPSE DE OBRAS</span></span>
             </button>
         </div>
     </div>
@@ -493,7 +508,7 @@
 <div class="md:col-span-7"><p class="font-label-caps text-label-caps text-signal-red mb-5" id="case-dialog-category">CAMPANHA</p><h2 class="font-headline-md text-3xl md:text-4xl leading-tight" id="case-dialog-title">Case selecionado</h2><p class="font-body-md text-body-md text-secondary max-w-xl mt-5" id="case-dialog-summary"></p></div>
 <div class="md:col-span-5 flex items-end md:justify-end">
 <button aria-label="Fechar case" class="absolute right-4 top-4 w-10 h-10 border border-white/25 flex items-center justify-center hover:bg-signal-red hover:border-signal-red transition-colors" data-close-case type="button"><span class="material-symbols-outlined">close</span></button>
-<a class="inline-flex items-center gap-3 bg-signal-red hover:bg-inverse-primary text-stark-white font-label-caps text-label-caps px-6 py-4 transition-colors" href="#contato" id="case-dialog-details">VER DETALHES DO PROJETO <span class="material-symbols-outlined text-base">arrow_outward</span></a>
+<a class="inline-flex items-center gap-3 bg-signal-red hover:bg-inverse-primary text-stark-white font-label-caps text-label-caps px-6 py-4 transition-colors" href="https://www.youtube.com/" id="case-dialog-details" target="_blank" rel="noopener noreferrer">VER NO YOUTUBE <span class="material-symbols-outlined text-base">arrow_outward</span></a>
 </div>
 </div>
 </div>
@@ -511,33 +526,12 @@
     const caseDetails = document.querySelector('#case-dialog-details');
     const mobileMenuButton = document.querySelector('#mobile-menu-button');
     const mobileMenu = document.querySelector('#mobile-menu');
-    const demoYoutubeUrl = 'https://www.youtube-nocookie.com/embed/f7oWr5P_gn8?autoplay=1&rel=0&modestbranding=1&start=4';
     const whatsappUrl = 'https://api.whatsapp.com/send/?phone=5543991619048&text=';
-    const caseSummaries = {
-        campanha: 'Uma narrativa criada para transformar atenção em desejo, com direção e acabamento de cinema.',
-        institucional: 'Uma história de marca construída para aproximar pessoas, propósito e resultados.',
-        social: 'Conteúdo pensado para ganhar ritmo, relevância e consistência nos canais da marca.'
-    };
+    const categoryLabels = { campanha: 'Campanhas', institucional: 'Institucional', corp: 'Corp', social: 'Social Content', timelapse: 'Timelapse de Obras' };
 
-    // Keep the grid visual-first. Add data-client="Nome do cliente" to any card
-    // when the final portfolio information is available.
     caseItems.forEach((item) => {
-        const title = item.querySelector('.font-headline-md')?.textContent.replace(/\s+/g, ' ').trim() || item.dataset.case;
-        const category = item.dataset.category.replace(/^./, (letter) => letter.toUpperCase());
-        const client = item.dataset.client || item.dataset.case;
-        const copy = document.createElement('span');
-        const project = document.createElement('span');
-        const meta = document.createElement('span');
-
-        item.dataset.project = title;
-        item.setAttribute('aria-label', `Assistir ${title}. Cliente: ${client}.`);
-        copy.className = 'case-hover-copy';
-        project.className = 'case-hover-copy__title';
-        project.textContent = title;
-        meta.className = 'case-hover-copy__meta';
-        meta.textContent = `Tipo / ${category}  ·  Cliente / ${client}`;
-        copy.append(project, meta);
-        item.append(copy);
+        item.setAttribute('aria-label', `Assistir ${item.dataset.project}`);
+        item.hidden = item.dataset.home !== 'true';
     });
 
     caseFilters.forEach((filter) => {
@@ -545,7 +539,7 @@
             const selectedCategory = filter.dataset.filter;
             caseFilters.forEach((item) => {
                 const isActive = item === filter;
-                item.setAttribute('aria-pressed', isActive);
+                item.setAttribute('aria-pressed', String(isActive));
                 item.classList.toggle('text-signal-red', isActive);
                 item.classList.toggle('border-b', isActive);
                 item.classList.toggle('border-signal-red', isActive);
@@ -553,19 +547,22 @@
                 item.classList.toggle('text-secondary', !isActive);
             });
             caseItems.forEach((item) => {
-                item.hidden = selectedCategory !== 'todos' && item.dataset.category !== selectedCategory;
+                item.hidden = selectedCategory === 'destaques'
+                    ? item.dataset.home !== 'true'
+                    : selectedCategory !== 'todos' && item.dataset.category !== selectedCategory;
             });
         });
     });
 
     caseItems.forEach((item) => {
         item.addEventListener('click', () => {
-            caseTitle.textContent = item.dataset.project || item.dataset.case;
-            caseCategory.textContent = item.dataset.category.toUpperCase();
-            caseSummary.textContent = item.dataset.summary || caseSummaries[item.dataset.category];
-            caseDetails.href = item.dataset.details || '#contato';
-            caseImage.style.backgroundImage = getComputedStyle(item.querySelector('.case-image')).backgroundImage;
-            caseVideo.src = item.dataset.youtube || demoYoutubeUrl;
+            const videoId = item.dataset.videoId;
+            caseTitle.textContent = item.dataset.project;
+            caseCategory.textContent = categoryLabels[item.dataset.category];
+            caseSummary.textContent = item.dataset.client;
+            caseDetails.href = `https://www.youtube.com/watch?v=${videoId}`;
+            caseVideo.title = `V?deo: ${item.dataset.project}`;
+            caseVideo.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
             caseVideo.hidden = false;
             caseImage.hidden = true;
             caseDialog.showModal();
