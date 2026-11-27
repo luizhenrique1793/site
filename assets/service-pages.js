@@ -1,7 +1,7 @@
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mainNavigation=document.querySelector('.site-header .nav-links');
 if(mainNavigation){
-  mainNavigation.innerHTML='<a href="index.html#solucoes">Soluções</a><a href="index.html#servicos">Serviços</a><a href="index.html#como-funciona">Como funciona</a><a href="index.html#planos">Planos</a><a href="artigos.html">Artigos</a>';
+  mainNavigation.innerHTML='<a href="index.html#solucoes">Soluções</a><a href="index.html#servicos">Serviços</a><a href="index.html#como-funciona">Como funciona</a><a href="index.html#planos">Planos</a><a href="portfolio.html">Portfólio</a><a href="artigos.html">Artigos</a>';
 }
 const platformLink=document.querySelector('.site-header .back-link');
 if(platformLink){
