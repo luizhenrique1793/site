@@ -22,8 +22,8 @@ A AutomaLeads ajuda empresas que usam o WhatsApp como canal de atendimento ou ve
 4. [Sites e landing pages integrados](https://automaleads.com/sites-integrados.html)
    Páginas conectadas ao WhatsApp, CRM, automações e rastreamento.
 
-5. [Tráfego pago e funis de vendas](https://automaleads.com/trafego-funil.html)
-   Estrutura de campanhas e jornadas para gerar e organizar novas oportunidades comerciais.
+5. [Rastreamento de campanhas e funil de vendas](https://automaleads.com/trafego-funil.html)
+   Links rastreáveis para identificar a origem dos leads de campanhas do Meta Ads e acompanhar as conversas e etapas de venda no WhatsApp e no CRM.
 
 6. [AtendeFIT para academias](https://automaleads.com/atendefit/)
    Agente de IA para atendimento, agendamento de aulas experimentais e follow-up no WhatsApp para academias e centros fitness.
