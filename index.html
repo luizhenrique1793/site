@@ -669,7 +669,24 @@
       onScroll();
     })();
   </script>
+  <dialog class="trial-request" id="trial-request" aria-labelledby="trial-request-title">
+    <button class="trial-request-close" type="button" aria-label="Fechar" data-trial-close>×</button>
+    <h2 id="trial-request-title">Solicitar teste gratuito</h2>
+    <p>Deixe seu contato para que nossa equipe possa acompanhar seu teste.</p>
+    <form method="post" data-endpoint="" data-send-to="">
+      <label for="trial-name">Nome</label>
+      <input id="trial-name" name="nome" autocomplete="name" maxlength="120" required autofocus>
+      <label for="trial-phone">WhatsApp com DDD</label>
+      <input id="trial-phone" name="telefone" type="tel" autocomplete="tel" maxlength="32" required>
+      <label for="trial-company">Empresa <span>(opcional)</span></label>
+      <input id="trial-company" name="empresa" autocomplete="organization" maxlength="120">
+      <p class="trial-request-privacy">Usamos seus dados para acompanhar a solicitação. <a href="politica-de-privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></p>
+      <button class="button primary" type="submit">Enviar e continuar</button>
+      <p class="trial-request-status" role="status"></p>
+    </form>
+  </dialog>
   <script src="assets/privacy-consent.js" defer></script>
+  <script src="assets/trial-request.js" defer></script>
   <script src="assets/home-refresh.js" defer></script>
   <script src="assets/hero-chat.js" defer></script>
 </body>

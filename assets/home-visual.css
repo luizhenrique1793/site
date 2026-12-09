@@ -201,3 +201,86 @@
   .home-refresh .faq-trigger { font-size: .85rem; padding-block: 18px; }
   .home-refresh .faq-answer p { font-size: .82rem; }
 }
+
+.trial-request {
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: clamp(20px, 5vw, 32px);
+  overflow: auto;
+  border: 1px solid #ced9e4;
+  border-radius: 20px;
+  background: #fff;
+  color: #10233d;
+  box-shadow: 0 24px 64px rgba(8, 25, 47, .24);
+}
+
+.trial-request::backdrop { background: rgba(8, 17, 31, .65); }
+
+.trial-request h2 {
+  margin: 0;
+  padding-right: 36px;
+  font-size: clamp(1.45rem, 5vw, 1.8rem);
+}
+
+.trial-request p {
+  margin: 8px 0 0;
+  color: #4b5e73;
+}
+
+.trial-request-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef4f8;
+  color: inherit;
+  font: 1.4rem/1 sans-serif;
+  cursor: pointer;
+}
+
+.trial-request form {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.trial-request label {
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.trial-request label span {
+  color: #4b5e73;
+  font-weight: 400;
+}
+
+.trial-request input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border: 1px solid #94a7bb;
+  border-radius: 9px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.trial-request :focus-visible {
+  outline: 2px solid #08796c;
+  outline-offset: 3px;
+}
+
+.trial-request .button { margin-top: 10px; }
+.trial-request button:disabled { cursor: wait; opacity: .72; }
+.trial-request .trial-request-privacy,
+.trial-request .trial-request-status { font-size: .84rem; }
+.trial-request-privacy a { text-decoration: underline; }
+.trial-request .trial-request-status:empty { margin: 0; }
