@@ -10,9 +10,32 @@
   const status = form.querySelector('[role="status"]');
   const submit = form.querySelector('[type="submit"]');
   const close = dialog.querySelector('[data-trial-close]');
+  const trialLink = document.getElementById('solicitar-teste');
+  const brazilianNumber = /^55(?:1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[134579]|8[1-9]|9[1-9])(?:9\d{8}|[2-5]\d{7})$/;
   let signupUrl;
   let previousSubmission;
   let requestId;
+
+  function normalizePhone(value) {
+    const enteredPhone = value.trim();
+    if (!/^\+?[0-9().\s-]+$/.test(enteredPhone)) return '';
+
+    const digits = enteredPhone.replace(/\D/g, '');
+    const phone = !enteredPhone.startsWith('+') && digits.length <= 11 ? '55' + digits : digits;
+    if (digits.length < 10 || !/^[1-9]\d{9,14}$/.test(phone)) return '';
+    if (phone.startsWith('55') && !brazilianNumber.test(phone)) return '';
+    return phone;
+  }
+
+  function openTrial(link) {
+    signupUrl = link.href;
+    dialog.showModal();
+  }
+
+  if (trialLink && window.location.hash === '#' + trialLink.id) {
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    openTrial(trialLink);
+  }
 
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -20,8 +43,7 @@
     if (!link || link.origin !== 'https://app.automaleads.com' || link.pathname !== '/criar-cadastro') return;
 
     event.preventDefault();
-    signupUrl = link.href;
-    dialog.showModal();
+    openTrial(link);
   });
 
   close.addEventListener('click', () => dialog.close());
@@ -31,21 +53,22 @@
   for (const field of [nameField, phoneField]) {
     field.addEventListener('input', () => field.setCustomValidity(''));
   }
+  phoneField.addEventListener('blur', () => {
+    const domestic = normalizePhone(phoneField.value).match(/^55(\d{2})(\d{4,5})(\d{4})$/);
+    if (domestic) phoneField.value = '(' + domestic[1] + ') ' + domestic[2] + '-' + domestic[3];
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (submit.disabled) return;
 
     const nome = nameField.value.trim();
-    const enteredPhone = phoneField.value.trim();
-    const phoneDigits = enteredPhone.replace(/\D/g, '');
+    const telefone = normalizePhone(phoneField.value);
     const empresa = companyField.value.trim();
     nameField.setCustomValidity(nome ? '' : 'Informe seu nome.');
-    const validPhone = /^\+?[0-9().\s-]+$/.test(enteredPhone) && /^\d{10,15}$/.test(phoneDigits);
-    phoneField.setCustomValidity(validPhone ? '' : 'Informe um WhatsApp válido, com DDD.');
+    phoneField.setCustomValidity(telefone ? '' : 'Informe um número válido com DDD ou com + e o código do país.');
     if (!form.reportValidity()) return;
 
-    const telefone = phoneDigits.length <= 11 && !enteredPhone.startsWith('+') ? '55' + phoneDigits : phoneDigits;
     const submission = JSON.stringify([nome, telefone, empresa]);
     if (submission !== previousSubmission) {
       requestId = crypto.randomUUID();

@@ -6,6 +6,7 @@ if (!webhookUrl || webhookUrl.protocol !== 'https:' || webhookUrl.username || we
 }
 
 const allowedOrigins = new Set(['https://automaleads.com', 'https://www.automaleads.com']);
+const brazilianNumber = /^55(?:1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[134579]|8[1-9]|9[1-9])(?:9\d{8}|[2-5]\d{7})$/;
 const maxBodySize = 4096;
 const pending = new Map();
 
@@ -83,7 +84,8 @@ const server = createServer({ requestTimeout: 15000, headersTimeout: 10000 }, as
   const telefone = fields.get('telefone') ?? '';
   const empresa = fields.get('empresa')?.trim() ?? '';
   const requestId = fields.get('solicitacao_id') ?? '';
-  if (!nome || nome.length > 120 || empresa.length > 120 || !/^\d{10,15}$/.test(telefone)
+  const validPhone = /^[1-9]\d{9,14}$/.test(telefone) && (!telefone.startsWith('55') || brazilianNumber.test(telefone));
+  if (!nome || nome.length > 120 || empresa.length > 120 || !validPhone
       || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(requestId)) {
     return send(response, 400, { error: 'Invalid contact fields' });
   }
