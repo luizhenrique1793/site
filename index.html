@@ -673,9 +673,10 @@
   </script>
   <dialog class="trial-request" id="trial-request" aria-labelledby="trial-request-title">
     <button class="trial-request-close" type="button" aria-label="Fechar" data-trial-close>×</button>
-    <h2 id="trial-request-title">Solicitar teste gratuito</h2>
-    <p>Deixe seu contato para que nossa equipe possa acompanhar seu teste.</p>
+    <h2 id="trial-request-title" tabindex="-1">Solicitar teste gratuito</h2>
+    <p data-trial-intro>Deixe seu contato para que nossa equipe possa acompanhar seu teste.</p>
     <form method="post" data-endpoint="https://automaleads-testewebhookcrm.3bga3m.easypanel.host/solicitacao-teste" data-send-to="AW-18138072784/ZIvQCNGYkaccENCN9MhD">
+      <p class="trial-request-offer">Se decidir assinar depois do teste, ganhe <strong>10% na primeira mensalidade</strong> ou <strong>30% no primeiro semestre à vista</strong>.</p>
       <label for="trial-name">Nome</label>
       <input id="trial-name" name="nome" autocomplete="name" maxlength="120" required autofocus>
       <label for="trial-phone">Número do WhatsApp</label>
@@ -687,6 +688,14 @@
       <button class="button primary" type="submit">Enviar e continuar</button>
       <p class="trial-request-status" role="status"></p>
     </form>
+    <div data-trial-success hidden>
+      <p>Fale com nossa equipe para liberar seu teste ou crie sua conta para começar por conta própria.</p>
+      <div class="trial-success-actions">
+        <a class="button primary" href="https://wa.me/5544974006015?text=Ol%C3%A1!%20Enviei%20o%20formul%C3%A1rio%20no%20site%20e%20quero%20liberar%20meu%20teste%20gratuito%20da%20AutomaLeads." target="_blank" rel="noopener noreferrer">Falar no WhatsApp para liberar meu teste</a>
+        <a class="button secondary" href="https://app.automaleads.com/criar-cadastro" data-trial-signup>Criar minha conta</a>
+      </div>
+      <p class="trial-request-redeem">Se criar sua conta por conta própria, fale com nossa equipe para aplicar o desconto antes de assinar.</p>
+    </div>
   </dialog>
   <script src="assets/privacy-consent.js" defer></script>
   <script src="assets/trial-request.js" defer></script>

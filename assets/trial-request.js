@@ -10,15 +10,21 @@
   const status = form.querySelector('[role="status"]');
   const submit = form.querySelector('[type="submit"]');
   const close = dialog.querySelector('[data-trial-close]');
+  const title = document.getElementById('trial-request-title');
+  const formTitle = title.textContent;
+  const intro = dialog.querySelector('[data-trial-intro]');
+  const success = dialog.querySelector('[data-trial-success]');
+  const signup = success.querySelector('[data-trial-signup]');
   const trialLink = document.getElementById('solicitar-teste');
   const brazilianNumber = /^55(?:1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[134579]|8[1-9]|9[1-9])(?:9\d{8}|[2-5]\d{7})$/;
-  let signupUrl;
+  const phoneCharacters = /^\+?[0-9().\s-]*$/;
+  const phoneError = 'Informe um número válido com DDD ou com + e o código do país.';
   let previousSubmission;
   let requestId;
 
   function normalizePhone(value) {
     const enteredPhone = value.trim();
-    if (!/^\+?[0-9().\s-]+$/.test(enteredPhone)) return '';
+    if (!phoneCharacters.test(enteredPhone)) return '';
 
     const digits = enteredPhone.replace(/\D/g, '');
     const phone = !enteredPhone.startsWith('+') && digits.length <= 11 ? '55' + digits : digits;
@@ -27,8 +33,34 @@
     return phone;
   }
 
+  function formatDomesticPhone(digits) {
+    if (!digits) return '';
+    if (digits.length <= 2) return '(' + digits;
+
+    const area = digits.slice(0, 2);
+    const subscriber = digits.slice(2);
+    const prefixLength = subscriber.startsWith('9') || subscriber.length > 8 ? 5 : 4;
+    const prefix = subscriber.slice(0, prefixLength);
+    const suffix = subscriber.slice(prefixLength);
+    return '(' + area + ') ' + prefix + (suffix ? '-' + suffix : '');
+  }
+
+  function formatPhone(value, digits) {
+    const hasCountryCode = value.trimStart().startsWith('+');
+    if (digits.startsWith('55') && (hasCountryCode || digits.length > 11)) {
+      const national = digits.slice(2);
+      return national ? '+55 ' + formatDomesticPhone(national) : '+55';
+    }
+    if (hasCountryCode) return '+' + digits;
+    return digits.length <= 11 ? formatDomesticPhone(digits) : digits;
+  }
+
   function openTrial(link) {
-    signupUrl = link.href;
+    signup.href = link.href;
+    title.textContent = formTitle;
+    intro.hidden = false;
+    form.hidden = false;
+    success.hidden = true;
     dialog.showModal();
   }
 
@@ -38,7 +70,7 @@
   }
 
   document.addEventListener('click', (event) => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (dialog.open || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = event.target instanceof Element && event.target.closest('a[href]');
     if (!link || link.origin !== 'https://app.automaleads.com' || link.pathname !== '/criar-cadastro') return;
 
@@ -50,12 +82,33 @@
   dialog.addEventListener('cancel', (event) => {
     if (submit.disabled) event.preventDefault();
   });
-  for (const field of [nameField, phoneField]) {
-    field.addEventListener('input', () => field.setCustomValidity(''));
-  }
-  phoneField.addEventListener('blur', () => {
-    const domestic = normalizePhone(phoneField.value).match(/^55(\d{2})(\d{4,5})(\d{4})$/);
-    if (domestic) phoneField.value = '(' + domestic[1] + ') ' + domestic[2] + '-' + domestic[3];
+  nameField.addEventListener('input', () => nameField.setCustomValidity(''));
+  phoneField.addEventListener('input', (event) => {
+    if (event.isComposing) return;
+    const value = phoneField.value;
+    if (!phoneCharacters.test(value.trim())) {
+      phoneField.setCustomValidity(phoneError);
+      return;
+    }
+
+    const digits = value.replace(/\D/g, '');
+    const formatted = formatPhone(value, digits);
+    phoneField.setCustomValidity(digits.length >= 10 && !normalizePhone(formatted) ? phoneError : '');
+    if (formatted === value) return;
+
+    const caret = phoneField.selectionStart ?? value.length;
+    phoneField.value = formatted;
+    if (caret === value.length) return;
+
+    // Reposition by digit count so adding or removing punctuation does not move the edit.
+    const digitsBeforeCaret = value.slice(0, caret).replace(/\D/g, '').length;
+    const positions = [...formatted.matchAll(/\d/g)];
+    const previousDigit = positions[digitsBeforeCaret - 1];
+    const nextDigit = positions[digitsBeforeCaret];
+    const position = event.inputType === 'deleteContentForward'
+      ? nextDigit?.index ?? formatted.length
+      : (previousDigit?.index ?? -1) + 1;
+    phoneField.setSelectionRange(position, position);
   });
 
   form.addEventListener('submit', async (event) => {
@@ -66,7 +119,7 @@
     const telefone = normalizePhone(phoneField.value);
     const empresa = companyField.value.trim();
     nameField.setCustomValidity(nome ? '' : 'Informe seu nome.');
-    phoneField.setCustomValidity(telefone ? '' : 'Informe um número válido com DDD ou com + e o código do país.');
+    phoneField.setCustomValidity(telefone ? '' : phoneError);
     if (!form.reportValidity()) return;
 
     const submission = JSON.stringify([nome, telefone, empresa]);
@@ -94,30 +147,18 @@
       return;
     }
 
-    status.textContent = 'Solicitação recebida. Abrindo o cadastro…';
-    const nextUrl = signupUrl;
-    let continued = false;
-    const continueToSignup = () => {
-      if (continued) return;
-      continued = true;
-      dialog.close();
-      form.reset();
-      submit.disabled = false;
-      close.disabled = false;
-      status.textContent = '';
-      window.location.assign(nextUrl);
-    };
-    if (!sendTo || typeof window.gtag !== 'function') {
-      continueToSignup();
-      return;
-    }
+    form.reset();
+    status.textContent = '';
+    submit.disabled = false;
+    close.disabled = false;
+    form.hidden = true;
+    intro.hidden = true;
+    success.hidden = false;
+    title.textContent = 'Solicitação recebida';
+    title.focus();
 
-    window.setTimeout(continueToSignup, 1500);
-    window.gtag('event', 'conversion', {
-      send_to: sendTo,
-      transaction_id: requestId,
-      event_callback: continueToSignup,
-      event_timeout: 1200
-    });
+    if (sendTo && typeof window.gtag === 'function') {
+      window.gtag('event', 'conversion', { send_to: sendTo, transaction_id: requestId });
+    }
   });
 })();
