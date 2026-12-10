@@ -308,6 +308,21 @@
   text-align: center;
 }
 
+.trial-request .trial-success-actions .button.secondary {
+  background: #f4f8fa;
+  color: #24465a;
+  border-color: #718895;
+}
+
+.trial-request .trial-success-actions .button.secondary:hover {
+  background: #e8f0f4;
+  border-color: #24465a;
+}
+
+.trial-request .trial-success-actions .button.secondary:focus-visible {
+  outline-color: #08796c;
+}
+
 .trial-cta-actions {
   display: flex;
   flex-wrap: wrap;
