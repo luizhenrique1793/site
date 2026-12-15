@@ -157,6 +157,7 @@
     title.textContent = 'Solicitação recebida';
     title.focus();
 
+    document.dispatchEvent(new Event('trial:saved'));
     if (sendTo && typeof window.gtag === 'function') {
       window.gtag('event', 'conversion', { send_to: sendTo, transaction_id: requestId });
     }
